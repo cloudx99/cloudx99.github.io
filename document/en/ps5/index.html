@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>OverDrive PS5</title>
+    <style>
+      *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+      html,body{height:100%;background:#07080A;color:#F0F2F5;overflow:hidden}
+      body{font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column}
+      #topbar{display:flex;align-items:center;gap:14px;padding:0 18px;height:48px;background:#0B0C0F;border-bottom:1px solid #262A32;flex-shrink:0}
+      .mark{width:24px;height:24px;color:#F92748;filter:drop-shadow(0 0 8px rgba(249,39,72,.35))}
+      .mark svg{width:100%;height:100%}
+      .wordmark{font-weight:800;font-size:16px;letter-spacing:.2px}
+      .tag{font-size:10px;text-transform:uppercase;color:#6E747E;padding-right:10px;border-right:1px solid #262A32;margin-right:4px}
+      .pill{margin-left:auto;display:flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;background:#0E2A1E;color:#2FD98C;border:1px solid rgba(47,217,140,.2)}
+      .dot{width:6px;height:6px;border-radius:50%;background:#2FD98C;animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+      @keyframes pulse{50%{opacity:.45}}
+      #console{flex:1;padding:0;overflow-y:auto;font-family:'Lucida Console','Courier New','Menlo',monospace;font-size:11.5px;line-height:1;white-space:pre-wrap;word-break:break-all;background:#07080A;color:#8C929C;counter-reset:ln}
+      #console::-webkit-scrollbar{width:8px}
+      #console::-webkit-scrollbar-track{background:transparent}
+      #console::-webkit-scrollbar-thumb{background:#262A32;border-radius:4px}
+      .ln{display:flex;padding:3px 14px 3px 0;border-bottom:1px solid #0E0F13}
+      .ln:hover{background:#0E0F13}
+      .ln .n{flex:none;width:38px;padding-right:10px;text-align:right;color:#363B45;border-right:1px solid #1B1E24;margin-right:10px;-webkit-user-select:none;user-select:none}
+      .ln .t{flex:1;color:#AEB4BE}
+      .ln.ok{background:#0E2A1E;border-left:2px solid #2FD98C}
+      .ln.ok .t{color:#2FD98C}
+      .ln.er{background:#2B1018;border-left:2px solid #F92748}
+      .ln.er .t{color:#FF5C72}
+      .ln.wr .t{color:#F0B34A}
+      #statusbar{display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:24px;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#6E747E;background:#0B0C0F;border-top:1px solid #262A32;flex-shrink:0}
+    </style>
+  </head>
+  <body>
+    <div id="topbar">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <span class="wordmark">OverDrive</span>
+      <span class="tag">PS5 14.10</span>
+      <span class="tag" id="build-label">build unknown</span>
+      <div class="pill"><span class="dot"></span>Running</div>
+    </div>
+    <div id="console"></div>
+    <div id="statusbar"><span>OverDrive PS5</span><span id="status-fw"></span></div>
+    <!-- Cache-bust the entry point: the Guide caches repeated asset URLs. -->
+    <script>
+      (function () {
+        const script = document.createElement('script');
+        script.src = 'src/main.js?v=' + Date.now();
+        script.async = false;
+        document.body.appendChild(script);
+      })();
+    </script>
+  </body>
+</html>
